@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Студенты')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Студенты</h1>
+
+    <div class="card p-4">
+        <table class="table table-hover align-middle mb-0" th:if="${!students.isEmpty()}">
+            <thead>
+            <tr>
+                <th>ФИО</th>
+                <th>Группа</th>
+                <th>Email</th>
+                <th>Логин</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td>
+                    <a th:href="@{/admin/students/{id}(id=${student.id})}"
+                       th:text="${student.fullName}"></a>
+                </td>
+                <td th:text="${student.groupName}"></td>
+                <td th:text="${student.email}"></td>
+                <td th:text="${student.login}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${students.isEmpty()}" class="text-muted mb-0">
+            Студенты пока отсутствуют.
+        </p>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

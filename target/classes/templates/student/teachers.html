@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Преподаватели')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <h1 class="page-header h3 mb-4">Преподаватели</h1>
+    <div th:if="${hasAssignment}" class="alert alert-info">У вас уже есть назначенный научный руководитель. Новые заявки недоступны.</div>
+    <table class="table table-hover teachers-table mb-0" th:if="${!hasAssignment}">
+        <thead><tr><th>ФИО</th><th>Кафедра</th><th>Свободных мест</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="t : ${teachers}">
+            <td th:text="${t.fullName}"></td>
+            <td th:text="${t.department}"></td>
+            <td th:text="${t.availableSlots != null ? t.availableSlots : 0}"></td>
+            <td>
+                <form th:action="@{/student/apply}" method="post" th:if="${t.availableSlots != null and t.availableSlots > 0}">
+                    <input type="hidden" name="teacherId" th:value="${t.id}"/>
+                    <button type="submit" class="btn btn-sm btn-primary">Подать заявку</button>
+                </form>
+                <span th:if="${t.availableSlots == null or t.availableSlots <= 0}" class="text-muted">Нет мест</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
+

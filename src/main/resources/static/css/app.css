@@ -1,0 +1,419 @@
+:root {
+    --ygtu-blue: #0072b8;
+    --ygtu-blue-dark: #0060a0;
+    --ygtu-blue-light: #1fa4ee;
+    --ygtu-accent: #eaf4fc;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(160deg, #f0f4f8 0%, #e8f1fb 100%);
+    min-height: 100vh;
+}
+
+.navbar-ygtu {
+    background: linear-gradient(#39aef5, #0072c8);
+    padding-top: 14px;
+    padding-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.app-title {
+    color: white !important;
+    font-size: 20px;
+    font-weight: 600;
+    margin-right: 40px;
+    cursor: default;
+    pointer-events: none;
+    text-decoration: none !important;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.nav-link {
+    position: relative;
+    text-decoration: none !important;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: 0.2s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.user-name {
+    color: #ffffff;
+    font-size: 16px;
+    cursor: default;
+    user-select: none;
+}
+
+.user-name::after {
+    display: none !important;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 16px rgba(0, 51, 102, 0.08);
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background-color: var(--ygtu-blue-light);
+    border-color: var(--ygtu-blue-light);
+}
+
+.btn-primary:hover {
+    background-color: var(--ygtu-blue-dark);
+    border-color: var(--ygtu-blue-dark);
+}
+
+.login-card {
+    max-width: 420px;
+    margin: 4rem auto;
+}
+
+.page-header {
+    color: var(--ygtu-blue);
+    font-weight: 600;
+}
+
+.alert {
+    position: relative;
+    margin: 10px 0 18px 0;
+    padding: 12px 16px !important;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+.alert-success {
+    background: #dff5df;
+    border: 1px solid #2f8f2f;
+    color: #1f6b1f;
+}
+
+.alert-danger,
+.alert-error {
+    background: #ffd6d6;
+    border: 1px solid #d60000;
+    color: #8a0000;
+}
+
+.alert-warning {
+    background: #fff3cd;
+    border: 1px solid #ffda6a;
+    color: #664d03;
+}
+
+.alert-info {
+    background: #e7f4ff;
+    border: 1px solid #9bd2ff;
+    color: #084c7c;
+}
+
+.badge-pending {
+    background-color: #ffc107;
+}
+
+.badge-accepted {
+    background-color: #198754;
+}
+
+.badge-rejected {
+    background-color: #dc3545;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.table thead {
+    background: var(--ygtu-accent);
+}
+
+.table th,
+.table td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    overflow-wrap: break-word;
+}
+
+.table th {
+    font-weight: 600;
+    color: #1d1d1d;
+}
+
+.table-hover tbody tr:hover {
+    background: #f5f9ff;
+}
+
+/* ===== Заявки ===== */
+
+.applications-table th:nth-child(1),
+.applications-table td:nth-child(1) {
+    width: 170px;
+}
+
+.applications-table th:nth-child(2),
+.applications-table td:nth-child(2) {
+    width: 320px;
+}
+
+.applications-table th:nth-child(3),
+.applications-table td:nth-child(3) {
+    width: 120px;
+}
+
+.applications-table th:nth-child(4),
+.applications-table td:nth-child(4) {
+    width: 170px;
+}
+
+.applications-table th:nth-child(5),
+.applications-table td:nth-child(5) {
+    width: 220px;
+}
+
+/* ===== Процентовки ===== */
+
+.progress-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.progress-table th:nth-child(1),
+.progress-table td:nth-child(1) {
+    width: 180px;
+}
+
+.progress-table th:nth-child(2),
+.progress-table td:nth-child(2) {
+    width: 320px;
+}
+
+.progress-table th:nth-child(3),
+.progress-table td:nth-child(3) {
+    width: auto;
+}
+
+/* ===== Таблица преподавателей ===== */
+
+.teachers-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.teachers-table th,
+.teachers-table td {
+    vertical-align: middle;
+    padding: 14px 16px;
+}
+
+.teachers-table th:nth-child(1),
+.teachers-table td:nth-child(1) {
+    width: 300px;
+}
+
+.teachers-table th:nth-child(2),
+.teachers-table td:nth-child(2) {
+    width: 430px;
+}
+
+.teachers-table th:nth-child(3),
+.teachers-table td:nth-child(3) {
+    width: 170px;
+    text-align: center;
+}
+
+.teachers-table th:nth-child(4),
+.teachers-table td:nth-child(4) {
+    width: 220px;
+}
+
+/* ===== Карточки тем ВКР преподавателя ===== */
+
+.topic-card {
+    border-left: 5px solid var(--ygtu-blue-light);
+}
+
+.topic-card h2 a {
+    color: var(--ygtu-blue);
+    text-decoration: none;
+}
+
+.topic-card h2 a:hover {
+    text-decoration: underline;
+}
+
+.topic-status {
+    background: var(--ygtu-accent);
+    color: var(--ygtu-blue-dark);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.topic-description {
+    line-height: 1.65;
+    margin-top: 6px;
+    color: #222;
+}
+
+.topic-card-form {
+    border-top: 1px solid #dee2e6;
+    padding-top: 18px;
+    margin-top: 18px;
+}
+
+.topic-card-form .form-label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.topic-card-form .btn {
+    height: 46px;
+}
+
+.topic-card .text-muted {
+    font-size: 15px;
+}
+
+/* ===== Оценки ===== */
+
+.grades-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.grades-table th,
+.grades-table td,
+.grade-stats-table th,
+.grade-stats-table td {
+    vertical-align: middle;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.grades-table th:nth-child(1),
+.grades-table td:nth-child(1) {
+    width: 70px;
+}
+
+.grades-table th:nth-child(2),
+.grades-table td:nth-child(2) {
+    width: 90px;
+}
+
+.grades-table th:nth-child(3),
+.grades-table td:nth-child(3) {
+    width: 330px;
+}
+
+.grades-table th:nth-child(4),
+.grades-table td:nth-child(4) {
+    width: 190px;
+}
+
+.grades-table th:nth-child(5),
+.grades-table td:nth-child(5) {
+    width: 70px;
+}
+
+.grades-table th:nth-child(6),
+.grades-table td:nth-child(6) {
+    width: 80px;
+}
+
+.grades-table th:nth-child(7),
+.grades-table td:nth-child(7) {
+    width: 150px;
+}
+
+.grades-table th:nth-child(8),
+.grades-table td:nth-child(8) {
+    width: 100px;
+}
+
+.grade-stats-table {
+    max-width: 520px;
+}
+
+/* ===== История темы карточками ===== */
+
+.topic-history-card {
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: #ffffff;
+}
+
+.topic-history-card:last-child {
+    margin-bottom: 0;
+}
+
+.topic-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.topic-history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.topic-history-grid h3 {
+    color: var(--ygtu-blue);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.topic-history-grid p {
+    line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+    .topic-history-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.history-text {
+    white-space: pre-line;
+    line-height: 1.7;
+    color: #2d3748;
+}
+
+.admin-counter {
+    font-size: 36px;
+    font-weight: 700;
+    color: #0d6efd;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Процентовки')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Процентовки</h1>
+
+    <div class="card p-4 mb-4">
+        <h2 class="h5 mb-3">Добавить процентовку</h2>
+
+        <form th:action="@{/admin/progress}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Студент</label>
+                <select name="studentId" class="form-select" required>
+                    <option value="">Выберите студента</option>
+                    <option th:each="assignment : ${assignments}"
+                            th:value="${assignment.student.id}"
+                            th:text="${assignment.student.fullName + ' — ' + assignment.teacher.fullName}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Комментарий</label>
+                <textarea name="comment"
+                          class="form-control"
+                          rows="4"
+                          required
+                          placeholder="Введите комментарий по выполнению работы"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Сохранить процентовку
+            </button>
+        </form>
+    </div>
+
+    <div class="card p-4">
+        <h2 class="h5 mb-3">История процентовок</h2>
+
+        <table class="table table-hover align-middle mb-0"
+               th:if="${checks != null and !checks.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Студент</th>
+                <th>Научный руководитель</th>
+                <th>Комментарий</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="check : ${checks}">
+                <td th:text="${#temporals.format(check.date, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${check.student.fullName}"></td>
+                <td th:text="${check.teacher.fullName}"></td>
+                <td th:text="${check.comment}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${checks == null or checks.isEmpty()}" class="text-muted mb-0">
+            Процентовки пока отсутствуют.
+        </p>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

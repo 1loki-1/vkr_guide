@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Кабинет студента')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Личный кабинет студента</h1>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Профиль</h2>
+                <p class="mb-1">
+                    <strong>ФИО:</strong>
+                    <span th:text="${student.fullName}"></span>
+                </p>
+                <p class="mb-0">
+                    <strong>Группа:</strong>
+                    <span th:text="${student.groupName}"></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Назначение</h2>
+
+                <p th:if="${assignment == null}" class="text-muted mb-0">
+                    Научный руководитель ещё не назначен.
+                </p>
+
+                <p th:if="${assignment != null}" class="mb-0">
+                    <strong>Руководитель:</strong>
+                    <span th:text="${assignment.teacher.fullName}"></span>
+                    (<span th:text="${assignment.teacher.department}"></span>)
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card p-4">
+                <h2 class="h5">Мои заявки и назначения</h2>
+
+                <table class="table table-hover mb-0"
+                       th:if="${!applications.isEmpty() || assignment != null}">
+                    <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Преподаватель</th>
+                        <th>Статус</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    <tr th:if="${assignment != null}">
+                        <td th:text="${#temporals.format(assignment.date, 'dd.MM.yyyy HH:mm')}"></td>
+                        <td th:text="${assignment.teacher.fullName}"></td>
+                        <td>Назначен администратором</td>
+                    </tr>
+
+                    <tr th:each="app : ${applications}">
+                        <td th:text="${#temporals.format(app.date, 'dd.MM.yyyy HH:mm')}"></td>
+                        <td th:text="${app.teacher.fullName}"></td>
+                        <td th:text="${T(ru.ygtu.thesis.model.ApplicationStatus).valueOf(app.status).labelRu}"></td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+                <p th:if="${applications.isEmpty() && assignment == null}" class="text-muted mb-0">
+                    Заявок пока нет.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6" th:if="${topic != null}">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Тема диплома</h2>
+
+                <p class="mb-1">
+                    <strong>Название:</strong>
+                    <span th:text="${topic.title}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>Статус:</strong>
+                    <span th:text="${T(ru.ygtu.thesis.model.TopicStatus).valueOf(topic.status).labelRu}"></span>
+                </p>
+
+                <p class="mb-0" th:if="${topic.comment != null}">
+                    <strong>Комментарий НР:</strong>
+                    <span th:text="${topic.comment}"></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6" th:if="${!progressChecks.isEmpty()}">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Процентовки</h2>
+
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item" th:each="pc : ${progressChecks}">
+                        <strong th:text="${#temporals.format(pc.date, 'dd.MM.yyyy HH:mm')}"></strong>
+                        —
+                        <span th:text="${pc.comment}"></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

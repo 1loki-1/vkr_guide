@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Темы дипломных работ')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Темы дипломных работ</h1>
+
+    <div th:if="${!topics.isEmpty()}">
+        <div class="card p-4 mb-4 topic-card" th:each="topic : ${topics}">
+
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <div>
+                    <h2 class="h5 mb-1">
+                        <a th:href="@{/teacher/students/{id}(id=${topic.student.id})}"
+                           th:text="${topic.student.fullName}">
+                        </a>
+                    </h2>
+
+                    <div class="text-muted">
+                        Группа:
+                        <span th:text="${topic.student.groupName}"></span>
+                    </div>
+                </div>
+
+                <div class="topic-status">
+                    <span th:text="${T(ru.ygtu.thesis.model.TopicStatus).valueOf(topic.status).labelRu}"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <strong>Тема:</strong>
+                <div th:text="${topic.title}"></div>
+            </div>
+
+            <div class="mb-3">
+                <strong>Описание:</strong>
+                <div class="topic-description"
+                     th:text="${topic.description != null ? topic.description : '-'}">
+                </div>
+            </div>
+
+            <form th:action="@{/teacher/topics/update}" method="post" class="topic-card-form">
+                <input type="hidden" name="topicId" th:value="${topic.id}"/>
+
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label class="form-label">Комментарий преподавателя</label>
+                        <input class="form-control"
+                               name="comment"
+                               placeholder="Введите комментарий"
+                               th:value="${topic.comment}"/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Статус темы</label>
+                        <select name="status" class="form-select" required>
+                            <option th:each="st : ${topicStatuses}"
+                                    th:value="${st.name()}"
+                                    th:text="${st.labelRu}"
+                                    th:selected="${topic.status == st.name()}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Сохранить
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <p th:if="${topics.isEmpty()}" class="text-muted">
+        Тем пока нет.
+    </p>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

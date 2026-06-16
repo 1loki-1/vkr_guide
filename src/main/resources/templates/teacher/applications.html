@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Заявки студентов')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Заявки студентов</h1>
+
+    <div class="card p-4">
+        <table class="table table-hover align-middle applications-table mb-0"
+               th:if="${!applications.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Студент</th>
+                <th>Группа</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="app : ${applications}">
+                <td th:text="${#temporals.format(app.date, 'dd.MM.yyyy HH:mm')}"></td>
+
+                <td>
+                    <a th:href="@{/teacher/students/{id}(id=${app.student.id})}"
+                       th:text="${app.student.fullName}">
+                    </a>
+                </td>
+
+                <td th:text="${app.student.groupName}"></td>
+
+                <td th:text="${T(ru.ygtu.thesis.model.ApplicationStatus).valueOf(app.status).labelRu}"></td>
+
+                <td>
+                    <div th:if="${app.status == 'PENDING'}" class="d-flex gap-2">
+                        <form th:action="@{/teacher/applications/accept}" method="post">
+                            <input type="hidden" name="applicationId" th:value="${app.id}"/>
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Принять
+                            </button>
+                        </form>
+
+                        <form th:action="@{/teacher/applications/reject}" method="post">
+                            <input type="hidden" name="applicationId" th:value="${app.id}"/>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                Отклонить
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${applications.isEmpty()}" class="text-muted mb-0">
+            Заявок пока нет.
+        </p>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

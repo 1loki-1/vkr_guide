@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Профиль преподавателя')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Профиль преподавателя</h1>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Основная информация</h2>
+
+                <p><strong>ФИО:</strong> <span th:text="${teacher.fullName}"></span></p>
+                <p><strong>Кафедра:</strong> <span th:text="${teacher.department}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${teacher.email}"></span></p>
+                <p class="mb-0"><strong>Логин:</strong> <span th:text="${teacher.login}"></span></p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Количество мест</h2>
+
+                <form th:action="@{/admin/teachers/{id}/slots(id=${teacher.id})}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Всего мест</label>
+                        <input type="number"
+                               name="totalSlots"
+                               class="form-control"
+                               min="0"
+                               th:value="${teacher.totalSlots != null ? teacher.totalSlots : 0}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Осталось мест</label>
+                        <input type="number"
+                               name="availableSlots"
+                               class="form-control"
+                               min="0"
+                               th:value="${teacher.availableSlots != null ? teacher.availableSlots : 0}"
+                               required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Сохранить количество мест
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card p-4">
+                <h2 class="h5">Закреплённые студенты</h2>
+
+                <table class="table table-hover align-middle mb-0"
+                       th:if="${assignments != null and !assignments.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Студент</th>
+                        <th>Группа</th>
+                        <th>Дата закрепления</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="assignment : ${assignments}">
+                        <td>
+                            <a th:href="@{/admin/students/{id}(id=${assignment.student.id})}"
+                               th:text="${assignment.student.fullName}"></a>
+                        </td>
+                        <td th:text="${assignment.student.groupName}"></td>
+                        <td th:text="${#temporals.format(assignment.date, 'dd.MM.yyyy HH:mm')}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <p th:if="${assignments == null or assignments.isEmpty()}" class="text-muted mb-0">
+                    Закреплённых студентов пока нет.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

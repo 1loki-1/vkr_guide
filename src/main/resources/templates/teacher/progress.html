@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Процентовки')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Процентовки</h1>
+
+    <div class="card p-4 mb-4">
+        <h2 class="h6 mb-3">Добавить процентовку</h2>
+
+        <form th:action="@{/teacher/progress}" method="post" class="row g-2">
+            <div class="col-md-4">
+                <select name="studentId" class="form-select" required>
+                    <option value="">Выберите студента</option>
+                    <option th:each="asg : ${assignments}"
+                            th:value="${asg.student.id}"
+                            th:text="${asg.student.fullName}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <input class="form-control"
+                       name="comment"
+                       placeholder="Комментарий"
+                       required/>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Добавить
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card p-4">
+        <h2 class="h6 mb-3">История процентовок</h2>
+
+        <table class="table table-hover progress-table mb-0"
+                th:if="${!progressChecks.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Студент</th>
+                <th>Комментарий</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="pc : ${progressChecks}">
+                <td th:text="${#temporals.format(pc.date, 'dd.MM.yyyy HH:mm')}"></td>
+
+                <td>
+                    <a th:href="@{/teacher/students/{id}(id=${pc.student.id})}"
+                       th:text="${pc.student.fullName}">
+                    </a>
+                </td>
+
+                <td th:text="${pc.comment}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${progressChecks.isEmpty()}" class="text-muted mb-0">
+            Процентовок пока нет.
+        </p>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

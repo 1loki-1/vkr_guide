@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Панель администратора')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Панель администратора</h1>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Студенты</h2>
+                <p class="text-muted mb-3">
+                    Просмотр студентов и управление закреплением за научными руководителями.
+                </p>
+                <p class="admin-counter mb-3" th:text="${studentsCount}"></p>
+                <a th:href="@{/admin/students}" class="btn btn-primary">
+                    Открыть студентов
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Преподаватели</h2>
+                <p class="text-muted mb-3">
+                    Просмотр преподавателей и управление количеством мест.
+                </p>
+                <p class="admin-counter mb-3" th:text="${teachersCount}"></p>
+                <a th:href="@{/admin/teachers}" class="btn btn-primary">
+                    Открыть преподавателей
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 h-100">
+                <h2 class="h5">Отчёты</h2>
+                <p class="text-muted mb-4">
+                    Формирование ведомостей по закреплению студентов, научным руководителям и темам ВКР.
+                </p>
+                <a th:href="@{/admin/reports}" class="btn btn-primary mt-auto">
+                    Открыть отчёты
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

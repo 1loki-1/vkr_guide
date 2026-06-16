@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Кабинет преподавателя')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-3">Личный кабинет преподавателя</h1>
+
+    <p th:text="'Здравствуйте, ' + ${teacher.fullName} + ' (' + ${teacher.department} + ')'"></p>
+
+    <p>
+        <strong>Свободных мест:</strong>
+        <span th:text="${teacher.availableSlots}"></span>
+    </p>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h2 class="h6 mb-3">Ожидающие заявки</h2>
+
+                <p th:if="${pendingApplications.isEmpty()}" class="text-muted mb-0">
+                    Нет новых заявок
+                </p>
+
+                <table class="table table-hover teacher-small-table mb-3"
+                       th:if="${!pendingApplications.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Студент</th>
+                        <th>Дата</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="a : ${pendingApplications}">
+                        <td>
+                            <a th:href="@{/teacher/students/{id}(id=${a.student.id})}"
+                               th:text="${a.student.fullName}">
+                            </a>
+                        </td>
+                        <td th:text="${#temporals.format(a.date, 'dd.MM.yyyy HH:mm')}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <a th:href="@{/teacher/applications}"
+                   class="btn btn-sm btn-outline-primary mt-auto">
+                    Все заявки
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100">
+                <h2 class="h6 mb-3">Закреплённые студенты</h2>
+
+                <p th:if="${assignments.isEmpty()}" class="text-muted mb-0">
+                    Пока нет студентов
+                </p>
+
+                <table class="table table-hover teacher-small-table mb-0"
+                       th:if="${!assignments.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Студент</th>
+                        <th>Группа</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="asg : ${assignments}">
+                        <td>
+                            <a th:href="@{/teacher/students/{id}(id=${asg.student.id})}"
+                               th:text="${asg.student.fullName}">
+                            </a>
+                        </td>
+                        <td th:text="${asg.student.groupName}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

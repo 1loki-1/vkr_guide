@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Отчёты')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Отчёты</h1>
+
+    <div class="card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+            <div>
+                <h2 class="h5 mb-2">Отчёт по преподавателям и количеству мест</h2>
+                <p class="text-muted mb-0">
+                    Показывает общее количество мест, свободные и занятые места у каждого преподавателя.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a th:href="@{/admin/reports/teachers/csv}" class="btn btn-primary">Скачать CSV</a>
+                <a th:href="@{/admin/reports/teachers/docx}" class="btn btn-outline-primary">Скачать DOCX</a>
+            </div>
+        </div>
+
+        <table class="table table-hover align-middle mb-0" th:if="${teachers != null and !teachers.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Преподаватель</th>
+                <th>Кафедра</th>
+                <th>Всего мест</th>
+                <th>Осталось мест</th>
+                <th>Занято мест</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="teacher : ${teachers}">
+                <td th:text="${teacher.fullName}"></td>
+                <td th:text="${teacher.department}"></td>
+                <td th:text="${teacher.totalSlots != null ? teacher.totalSlots : 0}"></td>
+                <td th:text="${teacher.availableSlots != null ? teacher.availableSlots : 0}"></td>
+                <td th:text="${(teacher.totalSlots != null ? teacher.totalSlots : 0) - (teacher.availableSlots != null ? teacher.availableSlots : 0)}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${teachers == null or teachers.isEmpty()}" class="text-muted mb-0">
+            Данных для отчёта пока нет.
+        </p>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+            <div>
+                <h2 class="h5 mb-2">Ведомость закрепления студентов</h2>
+                <p class="text-muted mb-0">
+                    Показывает, какой студент закреплён за каким научным руководителем.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a th:href="@{/admin/reports/assignments/csv}" class="btn btn-primary">Скачать CSV</a>
+                <a th:href="@{/admin/reports/assignments/docx}" class="btn btn-outline-primary">Скачать DOCX</a>
+            </div>
+        </div>
+
+        <table class="table table-hover align-middle mb-0"
+               th:if="${assignments != null and !assignments.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Научный руководитель</th>
+                <th>Кафедра</th>
+                <th>Студент</th>
+                <th>Группа</th>
+                <th>Дата закрепления</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="assignment : ${assignments}">
+                <td th:text="${assignment.teacher.fullName}"></td>
+                <td th:text="${assignment.teacher.department}"></td>
+                <td th:text="${assignment.student.fullName}"></td>
+                <td th:text="${assignment.student.groupName}"></td>
+                <td th:text="${#temporals.format(assignment.date, 'dd.MM.yyyy HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${assignments == null or assignments.isEmpty()}" class="text-muted mb-0">
+            Данных для отчёта пока нет.
+        </p>
+    </div>
+
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+            <div>
+                <h2 class="h5 mb-2">Ведомость студентов, руководителей и тем ВКР</h2>
+                <p class="text-muted mb-0">
+                    Показывает студента, научного руководителя и тему дипломной работы.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a th:href="@{/admin/reports/topics/csv}" class="btn btn-primary">Скачать CSV</a>
+                <a th:href="@{/admin/reports/topics/docx}" class="btn btn-outline-primary">Скачать DOCX</a>
+            </div>
+        </div>
+
+        <table class="table table-hover align-middle mb-0"
+               th:if="${topicRows != null and !topicRows.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Преподаватель</th>
+                <th>Кафедра</th>
+                <th>Студент</th>
+                <th>Группа</th>
+                <th>Тема дипломной работы</th>
+                <th>Дата закрепления</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="row : ${topicRows}">
+                <td th:text="${row.teacherName}"></td>
+                <td th:text="${row.department}"></td>
+                <td th:text="${row.studentName}"></td>
+                <td th:text="${row.groupName}"></td>
+                <td th:text="${row.topicTitle}"></td>
+                <td th:text="${row.assignmentDate}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${topicRows == null or topicRows.isEmpty()}" class="text-muted mb-0">
+            Данных для отчёта пока нет.
+        </p>
+    </div>
+
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

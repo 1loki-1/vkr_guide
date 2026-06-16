@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Процентовки')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <h1 class="page-header h3 mb-4">Процентовки</h1>
+
+    <div class="card p-4">
+        <table class="table table-hover progress-table mb-0"
+               th:if="${progressChecks != null and !progressChecks.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Преподаватель</th>
+                <th>Комментарий</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="pc : ${progressChecks}">
+                <td th:text="${#temporals.format(pc.date, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${pc.teacher.fullName}"></td>
+                <td th:text="${pc.comment}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${progressChecks == null or progressChecks.isEmpty()}"
+           class="text-muted mb-0">
+            Процентовок пока нет.
+        </p>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Тема диплома')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container pb-5">
+
+    <h1 class="page-header h3 mb-3">Тема дипломной работы</h1>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div th:if="${assignment != null}">
+        <p class="text-muted mb-4">
+            Научный руководитель:
+            <span th:text="${assignment.teacher.fullName}"></span>
+        </p>
+
+        <div class="card p-4 mb-4">
+            <h2 class="h5 mb-3">Текущая тема</h2>
+
+            <form th:action="@{/student/topic}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Название темы</label>
+                    <input class="form-control"
+                           name="title"
+                           required
+                           th:value="${topic != null ? topic.title : ''}"/>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Описание</label>
+                    <textarea class="form-control"
+                                name="description"
+                                rows="6"
+                                style="resize: none;"
+                                th:text="${topic != null ? topic.description : ''}"></textarea>
+                </div>
+
+                <p th:if="${topic != null}" class="small text-muted mb-2">
+                    Текущий статус:
+                    <span th:text="${T(ru.ygtu.thesis.model.TopicStatus).valueOf(topic.status).labelRu}"></span>
+                </p>
+
+                <div th:if="${topic != null and topic.comment != null}"
+                     class="alert alert-info mb-3">
+                    <strong>Комментарий преподавателя:</strong>
+                    <span th:text="${topic.comment}"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Отправить на согласование
+                </button>
+
+            </form>
+        </div>
+
+        <div class="card p-4">
+            <h2 class="h5 mb-3">История изменений темы</h2>
+
+            <div th:if="${topicHistory != null and !topicHistory.isEmpty()}">
+                <div class="topic-history-card" th:each="item : ${topicHistory}">
+
+                    <div class="topic-history-header">
+                        <div>
+                            <strong th:text="${#temporals.format(item.date, 'dd.MM.yyyy HH:mm')}"></strong>
+                            <span class="text-muted"
+                                  th:text="${item.action != null ? ' — ' + item.action : ''}">
+                            </span>
+                        </div>
+
+                        <span class="topic-status"
+                              th:text="${T(ru.ygtu.thesis.model.TopicStatus).valueOf(item.status).labelRu}">
+                        </span>
+                    </div>
+
+                    <div class="topic-history-grid">
+
+                        <div>
+                            <h3 class="h6">Было</h3>
+
+                            <p class="mb-2">
+                                <strong>Тема:</strong>
+                                <span th:text="${item.title}"></span>
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Описание:</strong>
+                                <span th:text="${item.description != null ? item.description : '-'}"></span>
+                            </p>
+
+                            <p class="mb-0" th:if="${item.comment != null}">
+                                <strong>Комментарий преподавателя:</strong>
+                                <span th:text="${item.comment}"></span>
+                            </p>
+
+                            <p class="mb-0 text-muted" th:if="${item.comment == null}">
+                                Комментария преподавателя не было.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="h6">Студент изменил</h3>
+
+                            <p class="mb-2"
+                               th:if="${item.newTitle != null and item.newTitle != item.title}">
+                                <strong>Новая тема:</strong>
+                                <span th:text="${item.newTitle}"></span>
+                            </p>
+
+                            <p class="mb-2"
+                               th:if="${item.newDescription != null and item.newDescription != item.description}">
+                                <strong>Новое описание:</strong>
+                                <div class="history-text"
+                                     th:text="${item.newDescription}">
+                                </div>
+                            </p>
+
+                            <p class="mb-0 text-muted"
+                               th:if="${(item.newTitle == null or item.newTitle == item.title)
+                               and (item.newDescription == null or item.newDescription == item.description)}">
+                                Изменения текста отсутствуют.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <p th:if="${topicHistory == null or topicHistory.isEmpty()}"
+               class="text-muted mb-0">
+                История изменений пока отсутствует.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+
+</body>
+</html>
